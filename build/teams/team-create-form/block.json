@@ -1,0 +1,42 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "clanbite/team-create-form",
+  "version": "1.0.0",
+  "title": "Team Create Form",
+  "category": "clanbite-teams",
+  "icon": "welcome-write-blog",
+  "description": "Render a block-based team creation form.",
+  "textdomain": "clanbite",
+  "supports": {
+    "spacing": {
+      "margin": true,
+      "padding": true,
+      "blockGap": true
+    },
+    "border": {
+      "color": true,
+      "radius": true,
+      "style": true,
+      "width": true
+    },
+    "shadow": true,
+    "color": {
+      "text": true,
+      "background": true
+    },
+    "html": false,
+    "interactivity": true
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php",
+  "viewScriptModule": "file:./view.js",
+  "selectors": {
+    "root": ".wp-block-clanbite-team-create-form",
+    "color": ".wp-block-clanbite-team-create-form",
+    "typography": ".wp-block-clanbite-team-create-form",
+    "border": ".wp-block-clanbite-team-create-form"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "clanbite/team-code",
+  "version": "1.0.0",
+  "title": "Team code",
+  "category": "clanbite-teams",
+  "icon": "tag",
+  "description": "Displays the short team code.",
+  "textdomain": "clanbite",
+  "postTypes": [
+    "clanbite_team"
+  ],
+  "usesContext": [
+    "postId",
+    "postType"
+  ],
+  "supports": {
+    "spacing": {
+      "margin": true,
+      "padding": true,
+      "blockGap": true
+    },
+    "border": {
+      "color": true,
+      "radius": true,
+      "style": true,
+      "width": true
+    },
+    "shadow": true,
+    "color": {
+      "text": true,
+      "background": true
+    },
+    "html": false
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php",
+  "selectors": {
+    "root": ".wp-block-clanbite-team-code",
+    "color": {
+      "text": ".wp-block-clanbite-team-code .clanbite-team-code__value",
+      "background": ".wp-block-clanbite-team-code"
+    },
+    "typography": ".wp-block-clanbite-team-code .clanbite-team-code__value",
+    "border": ".wp-block-clanbite-team-code"
+  }
+}

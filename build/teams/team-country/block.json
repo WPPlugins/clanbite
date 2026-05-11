@@ -1,0 +1,64 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "clanbite/team-country",
+  "version": "1.0.0",
+  "title": "Team country",
+  "category": "clanbite-teams",
+  "icon": "admin-site-alt3",
+  "description": "Displays the team country on single team templates.",
+  "textdomain": "clanbite",
+  "postTypes": [
+    "clanbite_team"
+  ],
+  "usesContext": [
+    "postId",
+    "postType"
+  ],
+  "attributes": {
+    "showCode": {
+      "type": "boolean",
+      "default": false
+    },
+    "countryDisplay": {
+      "type": "string",
+      "default": "both"
+    },
+    "flagFirst": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "supports": {
+    "spacing": {
+      "margin": true,
+      "padding": true,
+      "blockGap": true
+    },
+    "border": {
+      "color": true,
+      "radius": true,
+      "style": true,
+      "width": true
+    },
+    "shadow": true,
+    "color": {
+      "text": true,
+      "background": true
+    },
+    "html": false
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php",
+  "selectors": {
+    "root": ".wp-block-clanbite-team-country",
+    "color": {
+      "text": ".wp-block-clanbite-team-country .clanbite-country-display__label, .wp-block-clanbite-team-country .clanbite-country-display__flag",
+      "background": ".wp-block-clanbite-team-country"
+    },
+    "typography": ".wp-block-clanbite-team-country .clanbite-country-display__label",
+    "border": ".wp-block-clanbite-team-country"
+  }
+}

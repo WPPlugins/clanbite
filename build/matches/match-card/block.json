@@ -1,0 +1,52 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "clanbite/match-card",
+  "version": "1.0.0",
+  "title": "Match card",
+  "category": "clanbite-matches",
+  "icon": "calendar-alt",
+  "description": "Display one match (title, teams, time, score).",
+  "textdomain": "clanbite",
+  "supports": {
+    "spacing": {
+      "margin": true,
+      "padding": true,
+      "blockGap": true
+    },
+    "border": {
+      "color": true,
+      "radius": true,
+      "style": true,
+      "width": true
+    },
+    "shadow": true,
+    "color": {
+      "text": true,
+      "background": true,
+      "link": true
+    },
+    "html": false,
+    "align": true
+  },
+  "attributes": {
+    "matchId": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php",
+  "selectors": {
+    "root": ".wp-block-clanbite-match-card",
+    "color": {
+      "text": ".wp-block-clanbite-match-card .clanbite-match-card, .wp-block-clanbite-match-card .clanbite-match-card a",
+      "background": ".wp-block-clanbite-match-card",
+      "link": ".wp-block-clanbite-match-card .clanbite-match-card a"
+    },
+    "typography": ".wp-block-clanbite-match-card .clanbite-match-card",
+    "border": ".wp-block-clanbite-match-card"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "clanbite/player-cover",
+  "version": "1.0.0",
+  "title": "Player Cover",
+  "category": "clanbite-players",
+  "icon": "smiley",
+  "description": "Example block scaffolded with Create Block tool.",
+  "example": {},
+  "textdomain": "clanbite",
+  "attributes": {
+    "id": {
+      "type": "number"
+    },
+    "minHeight": {
+      "type": "number"
+    },
+    "minHeightUnit": {
+      "type": "string"
+    },
+    "contentPosition": {
+      "type": "string"
+    },
+    "templateLock": {
+      "type": [
+        "string",
+        "boolean"
+      ],
+      "enum": [
+        "all",
+        "insert",
+        "contentOnly",
+        false
+      ]
+    },
+    "sizeSlug": {
+      "type": "string"
+    }
+  },
+  "usesContext": [
+    "postId",
+    "postType",
+    "clanbite/playerId"
+  ],
+  "supports": {
+    "spacing": {
+      "margin": [
+        "top",
+        "bottom"
+      ],
+      "padding": true,
+      "blockGap": true,
+      "__experimentalDefaultControls": {
+        "padding": true,
+        "blockGap": true
+      }
+    },
+    "border": {
+      "color": true,
+      "radius": true,
+      "style": true,
+      "width": true
+    },
+    "shadow": true,
+    "color": {
+      "text": true,
+      "background": false,
+      "heading": true,
+      "__experimentalSkipSerialization": [
+        "gradients"
+      ],
+      "enableContrastChecker": false
+    },
+    "anchor": true,
+    "align": true,
+    "html": false,
+    "__experimentalBorder": {
+      "color": true,
+      "radius": true,
+      "style": true,
+      "width": true,
+      "__experimentalDefaultControls": {
+        "color": true,
+        "radius": true,
+        "style": true,
+        "width": true
+      }
+    },
+    "dimensions": {
+      "aspectRatio": true
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true,
+      "__experimentalFontFamily": true,
+      "__experimentalFontWeight": true,
+      "__experimentalFontStyle": true,
+      "__experimentalTextTransform": true,
+      "__experimentalTextDecoration": true,
+      "__experimentalLetterSpacing": true,
+      "__experimentalDefaultControls": {
+        "fontSize": true
+      }
+    },
+    "layout": {
+      "allowJustification": false
+    },
+    "filter": {
+      "duotone": true
+    },
+    "allowedBlocks": true
+  },
+  "selectors": {
+    "root": ".wp-block-clanbite-player-cover",
+    "color": {
+      "text": ".wp-block-clanbite-player-cover .player-cover__content-container",
+      "background": ".wp-block-clanbite-player-cover"
+    },
+    "typography": ".wp-block-clanbite-player-cover .player-cover__content-container",
+    "border": ".wp-block-clanbite-player-cover",
+    "filter": {
+      "duotone": ".wp-block-clanbite-player-cover > .clanbite-player-cover__media-clip > .clanbite-player-cover__media, .wp-block-clanbite-player-cover > .player-cover__video-background"
+    }
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php"
+}
