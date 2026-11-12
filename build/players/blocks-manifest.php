@@ -128,7 +128,7 @@ return array(
 			)
 		),
 		'editorScript' => 'file:./index.js',
-		'editorStyle' => 'file:./editor.css',
+		'editorStyle' => 'file:./index.css',
 		'style' => 'file:./style-index.css',
 		'render' => 'file:./render.php',
 		'selectors' => array(
@@ -193,7 +193,7 @@ return array(
 			)
 		),
 		'editorScript' => 'file:./index.js',
-		'editorStyle' => 'file:./editor.css',
+		'editorStyle' => 'file:./index.css',
 		'style' => 'file:./style-index.css',
 		'render' => 'file:./render.php',
 		'selectors' => array(
@@ -456,7 +456,7 @@ return array(
 			)
 		),
 		'editorScript' => 'file:./index.js',
-		'editorStyle' => 'file:./editor.css',
+		'editorStyle' => 'file:./index.css',
 		'style' => 'file:./style-index.css',
 		'render' => 'file:./render.php',
 		'selectors' => array(
@@ -538,7 +538,7 @@ return array(
 			)
 		),
 		'editorScript' => 'file:./index.js',
-		'editorStyle' => 'file:./editor.css',
+		'editorStyle' => 'file:./index.css',
 		'style' => 'file:./style-index.css',
 		'render' => 'file:./render.php',
 		'selectors' => array(
@@ -613,7 +613,7 @@ return array(
 			)
 		),
 		'editorScript' => 'file:./index.js',
-		'editorStyle' => 'file:./editor.css',
+		'editorStyle' => 'file:./index.css',
 		'style' => 'file:./style-index.css',
 		'render' => 'file:./render.php',
 		'selectors' => array(
@@ -771,7 +771,10 @@ return array(
 		'textdomain' => 'clanbite',
 		'editorScript' => 'file:./index.js',
 		'editorStyle' => 'file:./index.css',
-		'style' => 'file:./style-index.css',
+		'style' => array(
+			'file:./style-index.css',
+			'clanbite-buttons'
+		),
 		'render' => 'file:./render.php',
 		'viewScriptModule' => 'file:./view.js',
 		'selectors' => array(
@@ -826,8 +829,11 @@ return array(
 			)
 		),
 		'editorScript' => 'file:./index.js',
-		'editorStyle' => 'file:./editor.css',
-		'style' => 'file:./style-index.css',
+		'editorStyle' => 'file:./index.css',
+		'style' => array(
+			'file:./style-index.css',
+			'clanbite-buttons'
+		),
 		'render' => 'file:./render.php',
 		'selectors' => array(
 			'root' => '.wp-block-clanbite-player-settings-link',
@@ -886,7 +892,7 @@ return array(
 			'align' => true
 		),
 		'editorScript' => 'file:./index.js',
-		'editorStyle' => 'file:./editor.css',
+		'editorStyle' => 'file:./index.css',
 		'style' => 'file:./style-index.css',
 		'render' => 'file:./render.php',
 		'selectors' => array(
@@ -950,7 +956,7 @@ return array(
 			)
 		),
 		'editorScript' => 'file:./index.js',
-		'editorStyle' => 'file:./editor.css',
+		'editorStyle' => 'file:./index.css',
 		'style' => 'file:./style-index.css',
 		'render' => 'file:./render.php',
 		'selectors' => array(
@@ -1134,7 +1140,7 @@ return array(
 			)
 		),
 		'editorScript' => 'file:./index.js',
-		'editorStyle' => 'file:./editor.css',
+		'editorStyle' => 'file:./index.css',
 		'style' => 'file:./style-index.css',
 		'render' => 'file:./render.php',
 		'selectors' => array(
@@ -1189,7 +1195,8 @@ return array(
 			),
 			'typography' => '.wp-block-clanbite-player-profile-nav .clanbite-player-profile-nav__link',
 			'border' => '.wp-block-clanbite-player-profile-nav'
-		)
+		),
+		'version' => '1.0.0'
 	),
 	'user-nav' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
@@ -1236,7 +1243,10 @@ return array(
 		'textdomain' => 'clanbite',
 		'editorScript' => 'file:./index.js',
 		'viewScriptModule' => 'file:./view.js',
-		'style' => 'file:./style-index.css',
+		'style' => array(
+			'file:./style-index.css',
+			'clanbite-tokens'
+		),
 		'render' => 'file:./render.php',
 		'selectors' => array(
 			'root' => '.wp-block-clanbite-user-nav',

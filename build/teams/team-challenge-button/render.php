@@ -78,17 +78,17 @@ $rest_nonce      = wp_create_nonce( 'wp_rest' );
 $challenge_nonce = wp_create_nonce( 'clanbite_team_challenge_' . $team_id );
 
 $context = array(
-	'teamId'          => $team_id,
-	'restUrl'         => $rest_root,
-	'restNonce'       => $rest_nonce,
-	'challengeNonce'  => $challenge_nonce,
-	'managedTeams'    => $managed,
-	'isLoggedIn'      => $uid > 0,
-	'open'            => false,
-	'loading'         => false,
-	'lookupLoading'   => false,
-	'remoteError'     => '',
-	'formError'       => '',
+	'teamId'            => $team_id,
+	'restUrl'           => $rest_root,
+	'restNonce'         => $rest_nonce,
+	'challengeNonce'    => $challenge_nonce,
+	'managedTeams'      => $managed,
+	'isLoggedIn'        => $uid > 0,
+	'open'              => false,
+	'loading'           => false,
+	'lookupLoading'     => false,
+	'remoteError'       => '',
+	'formError'         => '',
 	'formSuccess'       => '',
 	'previewTitle'      => '',
 	'previewLogo'       => '',
@@ -107,15 +107,16 @@ $wrapper = get_block_wrapper_attributes(
 $team_challenge_button_root_open = '<div '
 	. trim( (string) $wrapper )
 	. ' data-wp-interactive="clanbite-team-challenge-button"'
+	. ' data-wp-watch="callbacks.announcePopup"'
 	. ' data-wp-context="' . esc_attr( wp_json_encode( $context ) ) . '"'
 	. '>';
 ?>
 <?php ob_start(); ?>
 <?php clanbite_echo_block_fragment_html( $team_challenge_button_root_open ); ?>
-	<div class="wp-block-button">
+	<div class="wp-block-button clanbite-button clanbite-button--challenge">
 		<button
 			type="button"
-			class="wp-block-button__link wp-element-button clanbite-team-challenge__toggle"
+			class="wp-block-button__link wp-element-button clanbite-button__element"
 			data-wp-on--click="actions.open"
 		>
 			<?php esc_html_e( 'Challenge team', 'clanbite' ); ?>
@@ -210,16 +211,20 @@ $team_challenge_button_root_open = '<div '
 				<p class="clanbite-team-challenge__notice is-error" data-wp-bind--hidden="!context.formError" data-wp-text="context.formError" hidden></p>
 				<p class="clanbite-team-challenge__notice is-success" data-wp-bind--hidden="!context.formSuccess" data-wp-text="context.formSuccess" hidden></p>
 
-				<div class="clanbite-team-challenge__actions">
-					<button type="submit" class="wp-element-button" data-wp-bind--disabled="context.loading">
+			<div class="clanbite-team-challenge__actions">
+				<div class="wp-block-button clanbite-button clanbite-button--primary clanbite-button--submit">
+					<button type="submit" class="wp-block-button__link wp-element-button clanbite-button__element" data-wp-bind--disabled="context.loading">
 						<?php esc_html_e( 'Send challenge', 'clanbite' ); ?>
 					</button>
-					<button type="button" class="wp-element-button" data-wp-on--click="actions.close">
+				</div>
+				<div class="wp-block-button clanbite-button clanbite-button--secondary clanbite-button--cancel">
+					<button type="button" class="wp-block-button__link wp-element-button clanbite-button__element" data-wp-on--click="actions.close">
 						<?php esc_html_e( 'Cancel', 'clanbite' ); ?>
 					</button>
 				</div>
+			</div>
 			</form>
 		</div>
 	</div>
 </div>
-<?php echo wp_kses( (string) ob_get_clean(), clanbite_block_fragment_allowed_html()); ?>
+<?php echo wp_kses( (string) ob_get_clean(), clanbite_block_fragment_allowed_html() ); ?>

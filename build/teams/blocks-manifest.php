@@ -47,7 +47,8 @@ return array(
 			),
 			'typography' => '.wp-block-clanbite-team-profile-nav .clanbite-team-profile-nav__link',
 			'border' => '.wp-block-clanbite-team-profile-nav'
-		)
+		),
+		'version' => '1.0.0'
 	),
 	'team-avatar' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
@@ -169,7 +170,10 @@ return array(
 		),
 		'editorScript' => 'file:./index.js',
 		'editorStyle' => 'file:./index.css',
-		'style' => 'file:./style-index.css',
+		'style' => array(
+			'file:./style-index.css',
+			'clanbite-tokens'
+		),
 		'selectors' => array(
 			'root' => '.wp-block-clanbite-team-card',
 			'color' => '.wp-block-clanbite-team-card',
@@ -211,11 +215,15 @@ return array(
 				'text' => true,
 				'background' => true
 			),
-			'html' => false
+			'html' => false,
+			'interactivity' => true
 		),
 		'editorScript' => 'file:./index.js',
 		'editorStyle' => 'file:./index.css',
-		'style' => 'file:./style-index.css',
+		'style' => array(
+			'file:./style-index.css',
+			'clanbite-buttons'
+		),
 		'render' => 'file:./render.php',
 		'viewScriptModule' => 'file:./view.js',
 		'selectors' => array(
@@ -495,7 +503,11 @@ return array(
 		),
 		'editorScript' => 'file:./index.js',
 		'editorStyle' => 'file:./index.css',
-		'style' => 'file:./style-index.css',
+		'style' => array(
+			'file:./style-index.css',
+			'clanbite-buttons',
+			'clanbite-forms'
+		),
 		'render' => 'file:./render.php',
 		'viewScriptModule' => 'file:./view.js',
 		'selectors' => array(
@@ -743,7 +755,10 @@ return array(
 		),
 		'editorScript' => 'file:./index.js',
 		'editorStyle' => 'file:./index.css',
-		'style' => 'file:./style-index.css',
+		'style' => array(
+			'file:./style-index.css',
+			'clanbite-buttons'
+		),
 		'render' => 'file:./render.php',
 		'selectors' => array(
 			'root' => '.wp-block-clanbite-team-manage-link',

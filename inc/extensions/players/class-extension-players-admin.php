@@ -1,4 +1,9 @@
 <?php
+/**
+ * Players extension admin settings tab.
+ *
+ * @package clanbite
+ */
 
 namespace Kernowdev\Clanbite\Extensions\Players;
 defined( 'ABSPATH' ) || exit;
@@ -9,19 +14,50 @@ use Kernowdev\Clanbite\Extensions\Abstract_Settings;
  * Players admin settings and functionality.
  */
 class Admin extends Abstract_Settings {
-	protected string $option_key     = 'clanbite_players_settings';
-	protected string $settings_group = 'clanbite_players';
-	protected string $page_slug      = 'clanbite-players';
+	/**
+	 * Option name storing this settings bucket.
+	 *
+	 * @var string
+	 */
+	protected string $option_key = 'clanbite_players_settings';
 
+	/**
+	 * Settings API group for `register_setting()`.
+	 *
+	 * @var string
+	 */
+	protected string $settings_group = 'clanbite_players';
+
+	/**
+	 * Settings page slug.
+	 *
+	 * @var string
+	 */
+	protected string $page_slug = 'clanbite-players';
+
+	/**
+	 * {@inheritDoc}
+	 */
 	protected function get_page_title(): string {
 		return __( 'Players', 'clanbite' );
 	}
 
+	/**
+	 * {@inheritDoc}
+	 */
 	protected function get_menu_title(): string {
 		return __( 'Players', 'clanbite' );
 	}
 
+	/**
+	 * {@inheritDoc}
+	 */
 	protected function get_defaults(): array {
+		/**
+		 * Filters the default Players settings.
+		 *
+		 * @param array<string, mixed> $defaults Defaults keyed by setting.
+		 */
 		return apply_filters(
 			'clanbite_players_defaults',
 			array(
@@ -35,101 +71,131 @@ class Admin extends Abstract_Settings {
 				'player_avatar_image_size_large'  => 'clanbite-avatar-large',
 				'player_avatar_image_size_medium' => 'clanbite-avatar-medium',
 				'player_avatar_image_size_small'  => 'clanbite-avatar-small',
+				'player_avatar_shape'             => 'circle',
 			)
 		);
 	}
 
+	/**
+	 * {@inheritDoc}
+	 */
 	protected function get_sections(): array {
 		$sections = array(
-				'general'  => array(
-					'title'  => __( 'General', 'clanbite' ),
-					'fields' => array(
-						'enable_profiles' => array(
-							'label'       => __( 'Enable profiles', 'clanbite' ),
-							'type'        => 'checkbox',
-							'description' => __( 'Enable public player pages.', 'clanbite' ),
-							'default'     => true,
-							'sanitize'    => 'rest_sanitize_boolean',
-						),
-						'enable_avatars'  => array(
-							'label'       => __( 'Enable avatars', 'clanbite' ),
-							'type'        => 'checkbox',
-							'description' => __( 'Enable player custom avatars.', 'clanbite' ),
-							'default'     => true,
-							'sanitize'    => 'rest_sanitize_boolean',
-						),
-						'enable_covers'   => array(
-							'label'       => __( 'Enable cover images', 'clanbite' ),
-							'type'        => 'checkbox',
-							'description' => __( 'Enable player custom cover images.', 'clanbite' ),
-							'default'     => true,
-							'sanitize'    => 'rest_sanitize_boolean',
-						),
+			'general'           => array(
+				'title'  => __( 'General', 'clanbite' ),
+				'fields' => array(
+					'enable_profiles' => array(
+						'label'       => __( 'Enable profiles', 'clanbite' ),
+						'type'        => 'checkbox',
+						'description' => __( 'Enable public player pages.', 'clanbite' ),
+						'default'     => true,
+						'sanitize'    => 'rest_sanitize_boolean',
+					),
+					'enable_avatars'  => array(
+						'label'       => __( 'Enable avatars', 'clanbite' ),
+						'type'        => 'checkbox',
+						'description' => __( 'Enable player custom avatars.', 'clanbite' ),
+						'default'     => true,
+						'sanitize'    => 'rest_sanitize_boolean',
+					),
+					'enable_covers'   => array(
+						'label'       => __( 'Enable cover images', 'clanbite' ),
+						'type'        => 'checkbox',
+						'description' => __( 'Enable player custom cover images.', 'clanbite' ),
+						'default'     => true,
+						'sanitize'    => 'rest_sanitize_boolean',
 					),
 				),
-				'integrations' => array(
-					'title'  => __( 'Extension integrations', 'clanbite' ),
-					'fields' => array(
-						'events_profile_subpage' => array(
-							'label'       => __( 'Player profile: Events tab', 'clanbite' ),
-							'type'        => 'checkbox',
-							'description' => __( 'When the Events extension is enabled, show the Events tab and /players/{user}/events/. When off, that URL redirects to the profile root.', 'clanbite' ),
-							'default'     => true,
-							'sanitize'    => 'rest_sanitize_boolean',
-						),
+			),
+			'integrations'      => array(
+				'title'  => __( 'Extension integrations', 'clanbite' ),
+				'fields' => array(
+					'events_profile_subpage' => array(
+						'label'       => __( 'Player profile: Events tab', 'clanbite' ),
+						'type'        => 'checkbox',
+						'description' => __( 'When the Events extension is enabled, show the Events tab and /players/{user}/events/. When off, that URL redirects to the profile root.', 'clanbite' ),
+						'default'     => true,
+						'sanitize'    => 'rest_sanitize_boolean',
 					),
 				),
-				'avatar_sizes' => array(
-					'title'  => __( 'Player avatar image sizes', 'clanbite' ),
-					'fields' => array(
-						'player_avatar_image_size_large'  => array(
-							'label'       => __( 'Large — player profiles', 'clanbite' ),
-							'type'        => 'select',
-							'description' => __( 'Used for profile pages, the player avatar block, and other prominent displays. Code may request this with preset “large”.', 'clanbite' ),
-							'default'     => 'clanbite-avatar-large',
-							'options'     => $this->get_avatar_image_size_options(),
-							'sanitize'    => array( $this, 'sanitize_player_avatar_size_large' ),
+			),
+			'avatar_appearance' => array(
+				'title'  => __( 'Player avatar appearance', 'clanbite' ),
+				'fields' => array(
+					'player_avatar_shape' => array(
+						'label'       => __( 'Avatar shape', 'clanbite' ),
+						'type'        => 'avatar_shape_radio',
+						'description' => __( 'Controls the shape of player avatars site-wide. The progress bar and rank icon will adapt to the selected shape.', 'clanbite' ),
+						'default'     => 'circle',
+						'options'     => array(
+							array(
+								'label' => __( 'Circle', 'clanbite' ),
+								'value' => 'circle',
+							),
+							array(
+								'label' => __( 'Square', 'clanbite' ),
+								'value' => 'square',
+							),
+							array(
+								'label' => __( 'Hexagon', 'clanbite' ),
+								'value' => 'hexagon',
+							),
 						),
-						'player_avatar_image_size_medium' => array(
-							'label'       => __( 'Medium — forums and social-style feeds', 'clanbite' ),
-							'type'        => 'select',
-							'description' => __( 'Typical size for post authors in forums, activity feeds, and similar layouts. Preset “medium”.', 'clanbite' ),
-							'default'     => 'clanbite-avatar-medium',
-							'options'     => $this->get_avatar_image_size_options(),
-							'sanitize'    => array( $this, 'sanitize_player_avatar_size_medium' ),
-						),
-						'player_avatar_image_size_small'  => array(
-							'label'       => __( 'Small — comments and replies', 'clanbite' ),
-							'type'        => 'select',
-							'description' => __( 'Compact UI such as comment threads, notifications, and nav. Preset “small”.', 'clanbite' ),
-							'default'     => 'clanbite-avatar-small',
-							'options'     => $this->get_avatar_image_size_options(),
-							'sanitize'    => array( $this, 'sanitize_player_avatar_size_small' ),
-						),
+						'sanitize'    => array( $this, 'sanitize_player_avatar_shape' ),
 					),
 				),
-				'branding' => array(
-					'title'  => __( 'Branding defaults', 'clanbite' ),
-					'fields' => array(
-						'default_avatar' => array(
-							'label'       => __( 'Default player avatar image', 'clanbite' ),
-							'type'        => 'image',
-							'description' => __( 'Shown when a player has no custom avatar. Leave empty to use the plugin bundled image.', 'clanbite' ),
-							'default'     => '',
-							'fallback_url' => \clanbite_players_get_bundled_default_avatar_url(),
-							'sanitize'    => 'esc_url_raw',
-						),
-						'default_cover'  => array(
-							'label'       => __( 'Default player cover image', 'clanbite' ),
-							'type'        => 'image',
-							'description' => __( 'Shown when a player has no custom cover. Leave empty to use the plugin bundled image.', 'clanbite' ),
-							'default'     => '',
-							'fallback_url' => \clanbite_players_get_bundled_default_cover_url(),
-							'sanitize'    => 'esc_url_raw',
-						),
+			),
+			'avatar_sizes'      => array(
+				'title'  => __( 'Player avatar image sizes', 'clanbite' ),
+				'fields' => array(
+					'player_avatar_image_size_large'  => array(
+						'label'       => __( 'Large — player profiles', 'clanbite' ),
+						'type'        => 'select',
+						'description' => __( 'Used for profile pages, the player avatar block, and other prominent displays. Code may request this with preset “large”.', 'clanbite' ),
+						'default'     => 'clanbite-avatar-large',
+						'options'     => $this->get_avatar_image_size_options(),
+						'sanitize'    => array( $this, 'sanitize_player_avatar_size_large' ),
+					),
+					'player_avatar_image_size_medium' => array(
+						'label'       => __( 'Medium — forums and social-style feeds', 'clanbite' ),
+						'type'        => 'select',
+						'description' => __( 'Typical size for post authors in forums, activity feeds, and similar layouts. Preset “medium”.', 'clanbite' ),
+						'default'     => 'clanbite-avatar-medium',
+						'options'     => $this->get_avatar_image_size_options(),
+						'sanitize'    => array( $this, 'sanitize_player_avatar_size_medium' ),
+					),
+					'player_avatar_image_size_small'  => array(
+						'label'       => __( 'Small — comments and replies', 'clanbite' ),
+						'type'        => 'select',
+						'description' => __( 'Compact UI such as comment threads, notifications, and nav. Preset “small”.', 'clanbite' ),
+						'default'     => 'clanbite-avatar-small',
+						'options'     => $this->get_avatar_image_size_options(),
+						'sanitize'    => array( $this, 'sanitize_player_avatar_size_small' ),
 					),
 				),
-			);
+			),
+			'branding'          => array(
+				'title'  => __( 'Branding defaults', 'clanbite' ),
+				'fields' => array(
+					'default_avatar' => array(
+						'label'        => __( 'Default player avatar image', 'clanbite' ),
+						'type'         => 'image',
+						'description'  => __( 'Shown when a player has no custom avatar. Leave empty to use the plugin bundled image.', 'clanbite' ),
+						'default'      => '',
+						'fallback_url' => \clanbite_players_get_bundled_default_avatar_url(),
+						'sanitize'     => 'esc_url_raw',
+					),
+					'default_cover'  => array(
+						'label'        => __( 'Default player cover image', 'clanbite' ),
+						'type'         => 'image',
+						'description'  => __( 'Shown when a player has no custom cover. Leave empty to use the plugin bundled image.', 'clanbite' ),
+						'default'      => '',
+						'fallback_url' => \clanbite_players_get_bundled_default_cover_url(),
+						'sanitize'     => 'esc_url_raw',
+					),
+				),
+			),
+		);
 
 		if ( $this->is_ranks_extension_available() ) {
 			$sections['integrations']['fields']['rank_status_updates_enabled'] = array(
@@ -141,6 +207,11 @@ class Admin extends Abstract_Settings {
 			);
 		}
 
+		/**
+		 * Filters the Players settings sections and fields shown in the admin.
+		 *
+		 * @param array<string, array<string, mixed>> $sections Sections keyed by id.
+		 */
 		return apply_filters( 'clanbite_players_sections', $sections );
 	}
 
@@ -159,6 +230,9 @@ class Admin extends Abstract_Settings {
 		return is_array( $installed ) && array_key_exists( 'cp_ranks', $installed );
 	}
 
+	/**
+	 * {@inheritDoc}
+	 */
 	public function render_page(): void {
 		$this->render_settings_page( __( 'Players', 'clanbite' ) );
 	}
@@ -207,6 +281,20 @@ class Admin extends Abstract_Settings {
 		return function_exists( 'clanbite_players_sanitize_image_size_setting_value' )
 			? clanbite_players_sanitize_image_size_setting_value( (string) $value, 'clanbite-avatar-small' )
 			: 'clanbite-avatar-small';
+	}
+
+	/**
+	 * Sanitize player avatar shape setting.
+	 *
+	 * @param mixed $value Raw setting value.
+	 * @return string
+	 */
+	public function sanitize_player_avatar_shape( $value ): string {
+		$value = sanitize_key( (string) $value );
+		if ( ! in_array( $value, array( 'circle', 'square', 'hexagon' ), true ) ) {
+			return 'circle';
+		}
+		return $value;
 	}
 
 	/**
@@ -264,7 +352,7 @@ class Admin extends Abstract_Settings {
 				if ( ! is_admin() && $query->is_main_query()
 					&& get_query_var( 'post_type' ) === 'player_list'
 				) {
-					// Modify main query to return all users
+					// Modify main query to return all users.
 					$query->set( 'author', '' ); // all authors
 					$query->set(
 						'post_type',

@@ -1,14 +1,13 @@
 <?php
-
-defined( 'ABSPATH' ) || exit;
-
-
-// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals -- Block render: core-injected $attributes, $content, and $block in this scope.
 /**
  * User Navigation block render.
  *
  * @package Clanbite
  */
+
+defined( 'ABSPATH' ) || exit;
+
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals -- Block render: core-injected $attributes, $content, and $block in this scope.
 
 $avatar_size   = $attributes['avatarSize'] ?? 32;
 $show_username = $attributes['showUsername'] ?? false;
@@ -20,47 +19,29 @@ if ( $is_logged_in ) {
 	$user_id      = $user->ID;
 	$display_name = $user->display_name;
 
-	$avatar_url_fallback = function_exists( 'clanbite_players_get_display_avatar' )
-		? clanbite_players_get_display_avatar( $user_id, false, '', 'user_nav', 'small' )
-		: get_avatar_url( $user_id, array( 'size' => max( 96, (int) $avatar_size * 2 ) ) );
-
+	// Use the unified avatar rendering system.
 	$avatar_trigger = '';
-
-	if ( function_exists( 'clanbite_players_get_player_avatar_img_html' ) && function_exists( 'clanbite_players_apply_player_avatar_display_markup' ) ) {
-		$nav_avatar_base = array(
-			'context'        => 'user_nav',
-			'preset'         => 'small',
-			'presentational' => true,
-		);
-
-		$trigger_inner = clanbite_players_get_player_avatar_img_html(
-			$user_id,
-			array_merge(
-				$nav_avatar_base,
-				array(
-					'class'  => 'clanbite-user-nav__avatar',
-					'width'  => (int) $avatar_size,
-					'height' => (int) $avatar_size,
-				)
+	if ( function_exists( 'clanbite_render_avatar' ) ) {
+		$avatar_trigger = clanbite_render_avatar(
+			array(
+				'type'          => 'player',
+				'id'            => $user_id,
+				'size'          => 'small',
+				'context'       => 'user_nav',
+				'extra_classes' => array( 'clanbite-user-nav__avatar' ),
+				'link'          => false,
 			)
 		);
+	}
 
-		if ( '' === $trigger_inner ) {
-			$trigger_inner = sprintf(
-				'<img src="%1$s" alt="" class="clanbite-user-nav__avatar" width="%2$d" height="%2$d" loading="lazy" decoding="async" aria-hidden="true" />',
-				esc_url( $avatar_url_fallback ),
-				(int) $avatar_size
-			);
-		}
+	// Fallback if unified system isn't available.
+	if ( '' === $avatar_trigger ) {
+		$avatar_url_fallback = function_exists( 'clanbite_players_get_display_avatar' )
+			? clanbite_players_get_display_avatar( $user_id, false, '', 'user_nav', 'small' )
+			: get_avatar_url( $user_id, array( 'size' => max( 96, (int) $avatar_size * 2 ) ) );
 
-		$avatar_trigger = clanbite_players_apply_player_avatar_display_markup(
-			$trigger_inner,
-			$user_id,
-			array_merge( $nav_avatar_base, array( 'variant' => 'trigger' ) )
-		);
-	} else {
 		$avatar_trigger = sprintf(
-			'<img src="%1$s" alt="" class="clanbite-user-nav__avatar" width="%2$d" height="%2$d" loading="lazy" decoding="async" aria-hidden="true" />',
+			'<span class="clanbite-avatar clanbite-avatar--player clanbite-avatar--shape-circle clanbite-user-nav__avatar"><span class="clanbite-avatar__clip"><img src="%1$s" alt="" class="clanbite-avatar__img" width="%2$d" height="%2$d" loading="lazy" decoding="async" /></span></span>',
 			esc_url( $avatar_url_fallback ),
 			(int) $avatar_size
 		);
@@ -75,7 +56,7 @@ if ( $is_logged_in ) {
 	$guest_links = clanbite_get_user_nav_guest_links();
 }
 
-$context = array(
+$context     = array(
 	'isOpen' => false,
 );
 $dropdown_id = wp_unique_id( 'clanbite-user-nav-dropdown-' );
@@ -94,6 +75,7 @@ $user_nav_root_open = '<div '
 	. ' data-wp-on-document--click="actions.handleOutsideClick"'
 	. ' data-wp-on-document--keydown="actions.handleKeydown"'
 	. ' data-wp-class--is-open="context.isOpen"'
+	. ' data-wp-watch="callbacks.announcePopup"'
 	. '>';
 ?>
 <?php ob_start(); ?>
@@ -107,6 +89,7 @@ $user_nav_root_open = '<div '
 			aria-haspopup="menu"
 			aria-controls="<?php echo esc_attr( $dropdown_id ); ?>"
 			data-wp-on--click="actions.toggleDropdown"
+			data-wp-on--keydown="actions.onTriggerKeydown"
 			data-wp-bind--aria-expanded="context.isOpen"
 		>
 			<?php clanbite_echo_block_fragment_html( (string) $avatar_trigger ); ?>
@@ -133,9 +116,10 @@ $user_nav_root_open = '<div '
 			aria-label="<?php esc_attr_e( 'User menu', 'clanbite' ); ?>"
 			hidden
 			data-wp-bind--hidden="!context.isOpen"
+			data-wp-on--keydown="actions.onMenuKeydown"
 		>
-			<div class="clanbite-user-nav__dropdown-header">
-				<a href="<?php echo esc_url( $profile_url ); ?>" class="clanbite-user-nav__profile-link">
+			<div class="clanbite-user-nav__dropdown-header" role="none">
+				<a href="<?php echo esc_url( $profile_url ); ?>" class="clanbite-user-nav__profile-link" role="menuitem">
 					<div class="clanbite-user-nav__profile-info">
 						<span class="clanbite-user-nav__profile-name"><?php echo esc_html( $display_name ); ?></span>
 						<span class="clanbite-user-nav__profile-label"><?php esc_html_e( 'View Profile', 'clanbite' ); ?></span>
@@ -157,7 +141,7 @@ $user_nav_root_open = '<div '
 						endif;
 						$current_group = $group;
 						?>
-						<div class="clanbite-user-nav__menu-group" data-group="<?php echo esc_attr( $group ); ?>">
+						<div class="clanbite-user-nav__menu-group" role="group" data-group="<?php echo esc_attr( $group ); ?>">
 						<?php
 					endif;
 					?>
@@ -197,4 +181,4 @@ $user_nav_root_open = '<div '
 		</div>
 	<?php endif; ?>
 </div>
-<?php echo wp_kses( (string) ob_get_clean(), clanbite_block_fragment_allowed_html()); ?>
+<?php echo wp_kses( (string) ob_get_clean(), clanbite_block_fragment_allowed_html() ); ?>

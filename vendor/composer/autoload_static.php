@@ -4,13 +4,30 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit96ad19a546e3b41b3b64471ef75c6414
+class ComposerStaticInita5eddced8235ff0ea1d9800bce2c788b
 {
     public static $files = array (
         'b5be5562146526977577e84b24d8270f' => __DIR__ . '/../..' . '/inc/extensions/notifications/functions.php',
         'a4dee4489a1f07abf5bf94ffa4f7faf1' => __DIR__ . '/../..' . '/inc/extensions/events/functions.php',
+        'b19193d1049a188943ddde83b79ba6f6' => __DIR__ . '/../..' . '/inc/extensions/players/functions.php',
+        '06d3f0c2dd060d3abc2ddecac530a526' => __DIR__ . '/../..' . '/inc/extensions/teams/functions.php',
+        '2331a6d86a211b23c66e49b88c950df5' => __DIR__ . '/../..' . '/inc/groups/functions.php',
         'dd5769f24dc7249b056ad4f6c03804c5' => __DIR__ . '/../..' . '/inc/class-block-patterns.php',
         '4d4d9c4a827ebd16ff928d1692e26148' => __DIR__ . '/../..' . '/inc/functions-wordban.php',
+        '4523b71d8141a01a5db4d5a11e710e06' => __DIR__ . '/../..' . '/inc/functions-block-templates.php',
+        'cdcfe8d4645f7f7367c6951fe0de0de4' => __DIR__ . '/../..' . '/inc/functions-request-input.php',
+        'e7b3a59eaff8d7bae32fcb4e087a69db' => __DIR__ . '/../..' . '/inc/functions-country-flags.php',
+        '71d64bbaedce1ed83588d0b17ff36a92' => __DIR__ . '/../..' . '/inc/functions-block-entity-link.php',
+        'e0421fed7170e94081c110b8b248dca3' => __DIR__ . '/../..' . '/inc/profile-subpages.php',
+        '391f3879bca9bcd1800389921b23b959' => __DIR__ . '/../..' . '/inc/visibility-container.php',
+        '1a56310f437a20ba9d56718bdc3e7fec' => __DIR__ . '/../..' . '/inc/avatar-helpers.php',
+        'c41a45ccb90488d198c322660e293ea0' => __DIR__ . '/../..' . '/inc/clanbite-wp-admin-includes.php',
+        'd5b4a497758f3b58e219663e593ef5c3' => __DIR__ . '/../..' . '/inc/clanbite-private-media.php',
+        '8da964acab3d77a857f271f0e9fa6a8c' => __DIR__ . '/../..' . '/inc/clanbite-team-challenge-uploads.php',
+        'c3641da152c81fccfc9c56aa5ee2ab91' => __DIR__ . '/../..' . '/inc/clanbite-block-render-escape.php',
+        'f20aaac1fd30fead62cdec1d9e8b0682' => __DIR__ . '/../..' . '/build/shared/components/avatar-progress-bar.php',
+        '108913d130fa1c3d77e2d6ee68d87bf8' => __DIR__ . '/../..' . '/build/shared/components/avatar-rank-icon.php',
+        '8113b20014c98bc7e6f3c5796f2252b6' => __DIR__ . '/../..' . '/shortcut-function.php',
     );
 
     public static $prefixLengthsPsr4 = array (
@@ -80,9 +97,9 @@ class ComposerStaticInit96ad19a546e3b41b3b64471ef75c6414
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit96ad19a546e3b41b3b64471ef75c6414::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit96ad19a546e3b41b3b64471ef75c6414::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit96ad19a546e3b41b3b64471ef75c6414::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInita5eddced8235ff0ea1d9800bce2c788b::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInita5eddced8235ff0ea1d9800bce2c788b::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInita5eddced8235ff0ea1d9800bce2c788b::$classMap;
 
         }, null, ClassLoader::class);
     }
