@@ -50,6 +50,7 @@ class ComposerStaticInita5eddced8235ff0ea1d9800bce2c788b
         'Kernowdev\\Clanbite\\Admin\\Admin_Rest' => __DIR__ . '/../..' . '/inc/admin/class-admin-rest.php',
         'Kernowdev\\Clanbite\\Admin\\General_Settings' => __DIR__ . '/../..' . '/inc/admin/class-general-settings.php',
         'Kernowdev\\Clanbite\\Admin\\Groups_Settings' => __DIR__ . '/../..' . '/inc/admin/class-groups-settings.php',
+        'Kernowdev\\Clanbite\\Admin\\Messages_Settings' => __DIR__ . '/../..' . '/inc/admin/class-messages-settings.php',
         'Kernowdev\\Clanbite\\Admin\\Settings' => __DIR__ . '/../..' . '/inc/admin/class-admin-settings.php',
         'Kernowdev\\Clanbite\\Block_Patterns' => __DIR__ . '/../..' . '/inc/class-block-patterns.php',
         'Kernowdev\\Clanbite\\Blocks\\Visibility_Container' => __DIR__ . '/../..' . '/inc/Blocks/Visibility_Container.php',

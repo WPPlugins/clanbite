@@ -11,6 +11,7 @@ return array(
     'Kernowdev\\Clanbite\\Admin\\Admin_Rest' => $baseDir . '/inc/admin/class-admin-rest.php',
     'Kernowdev\\Clanbite\\Admin\\General_Settings' => $baseDir . '/inc/admin/class-general-settings.php',
     'Kernowdev\\Clanbite\\Admin\\Groups_Settings' => $baseDir . '/inc/admin/class-groups-settings.php',
+    'Kernowdev\\Clanbite\\Admin\\Messages_Settings' => $baseDir . '/inc/admin/class-messages-settings.php',
     'Kernowdev\\Clanbite\\Admin\\Settings' => $baseDir . '/inc/admin/class-admin-settings.php',
     'Kernowdev\\Clanbite\\Block_Patterns' => $baseDir . '/inc/class-block-patterns.php',
     'Kernowdev\\Clanbite\\Blocks\\Visibility_Container' => $baseDir . '/inc/Blocks/Visibility_Container.php',

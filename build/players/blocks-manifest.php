@@ -740,7 +740,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'clanbite/player-settings',
-		'version' => '1.0.0',
+		'version' => '1.5.0',
 		'title' => 'Player Settings',
 		'category' => 'clanbite',
 		'icon' => 'smiley',
@@ -773,7 +773,8 @@ return array(
 		'editorStyle' => 'file:./index.css',
 		'style' => array(
 			'file:./style-index.css',
-			'clanbite-buttons'
+			'clanbite-buttons',
+			'clanbite-toasts'
 		),
 		'render' => 'file:./render.php',
 		'viewScriptModule' => 'file:./view.js',
