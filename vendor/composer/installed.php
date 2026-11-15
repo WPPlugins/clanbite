@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'kernowdev/clanbite',
-        'pretty_version' => 'v1.5.0',
-        'version' => '1.5.0.0',
-        'reference' => 'ab9860f3015ad1614dbe055f6d62816774c92d88',
+        'pretty_version' => 'v1.6.0',
+        'version' => '1.6.0.0',
+        'reference' => '6f2b0c6c17f6365ee2795074edaffbf558fda17e',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         'kernowdev/clanbite' => array(
-            'pretty_version' => 'v1.5.0',
-            'version' => '1.5.0.0',
-            'reference' => 'ab9860f3015ad1614dbe055f6d62816774c92d88',
+            'pretty_version' => 'v1.6.0',
+            'version' => '1.6.0.0',
+            'reference' => '6f2b0c6c17f6365ee2795074edaffbf558fda17e',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

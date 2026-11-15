@@ -92,6 +92,15 @@ class ComposerStaticInita5eddced8235ff0ea1d9800bce2c788b
         'Kernowdev\\Clanbite\\Main' => __DIR__ . '/../..' . '/clanbite.php',
         'Kernowdev\\Clanbite\\Maintenance' => __DIR__ . '/../..' . '/inc/class-maintenance.php',
         'Kernowdev\\Clanbite\\Public_Rest' => __DIR__ . '/../..' . '/inc/class-public-rest.php',
+        'Kernowdev\\Clanbite\\Updates\\Compat_Guard' => __DIR__ . '/../..' . '/inc/updates/class-compat-guard.php',
+        'Kernowdev\\Clanbite\\Updates\\Compat_Monitor' => __DIR__ . '/../..' . '/inc/updates/class-compat-monitor.php',
+        'Kernowdev\\Clanbite\\Updates\\Installer' => __DIR__ . '/../..' . '/inc/updates/class-installer.php',
+        'Kernowdev\\Clanbite\\Updates\\License_Admin' => __DIR__ . '/../..' . '/inc/updates/class-license-admin.php',
+        'Kernowdev\\Clanbite\\Updates\\License_Client' => __DIR__ . '/../..' . '/inc/updates/class-license-client.php',
+        'Kernowdev\\Clanbite\\Updates\\License_Rest' => __DIR__ . '/../..' . '/inc/updates/class-license-rest.php',
+        'Kernowdev\\Clanbite\\Updates\\Release_Signature' => __DIR__ . '/../..' . '/inc/updates/class-release-signature.php',
+        'Kernowdev\\Clanbite\\Updates\\Updater' => __DIR__ . '/../..' . '/inc/updates/class-updater.php',
+        'Kernowdev\\Clanbite\\Updates\\Version_Constraint' => __DIR__ . '/../..' . '/inc/updates/class-version-constraint.php',
         'Kernowdev\\Clanbite\\Wordban' => __DIR__ . '/../..' . '/inc/class-wordban.php',
     );
 
