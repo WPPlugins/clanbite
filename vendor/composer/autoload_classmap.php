@@ -42,6 +42,7 @@ return array(
     'Kernowdev\\Clanbite\\Extensions\\Notifications\\Admin' => $baseDir . '/inc/extensions/notifications/class-extension-notifications-admin.php',
     'Kernowdev\\Clanbite\\Extensions\\Players' => $baseDir . '/inc/extensions/players/class-extension-players.php',
     'Kernowdev\\Clanbite\\Extensions\\Players\\Admin' => $baseDir . '/inc/extensions/players/class-extension-players-admin.php',
+    'Kernowdev\\Clanbite\\Extensions\\Players\\Player_Media' => $baseDir . '/inc/extensions/players/class-player-media.php',
     'Kernowdev\\Clanbite\\Extensions\\Skeleton' => $baseDir . '/inc/extensions/class-extension-skeleton.php',
     'Kernowdev\\Clanbite\\Extensions\\Teams' => $baseDir . '/inc/extensions/teams/class-extension-teams.php',
     'Kernowdev\\Clanbite\\Extensions\\Teams\\Admin' => $baseDir . '/inc/extensions/teams/class-extension-teams-admin.php',

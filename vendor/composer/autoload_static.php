@@ -81,6 +81,7 @@ class ComposerStaticInita5eddced8235ff0ea1d9800bce2c788b
         'Kernowdev\\Clanbite\\Extensions\\Notifications\\Admin' => __DIR__ . '/../..' . '/inc/extensions/notifications/class-extension-notifications-admin.php',
         'Kernowdev\\Clanbite\\Extensions\\Players' => __DIR__ . '/../..' . '/inc/extensions/players/class-extension-players.php',
         'Kernowdev\\Clanbite\\Extensions\\Players\\Admin' => __DIR__ . '/../..' . '/inc/extensions/players/class-extension-players-admin.php',
+        'Kernowdev\\Clanbite\\Extensions\\Players\\Player_Media' => __DIR__ . '/../..' . '/inc/extensions/players/class-player-media.php',
         'Kernowdev\\Clanbite\\Extensions\\Skeleton' => __DIR__ . '/../..' . '/inc/extensions/class-extension-skeleton.php',
         'Kernowdev\\Clanbite\\Extensions\\Teams' => __DIR__ . '/../..' . '/inc/extensions/teams/class-extension-teams.php',
         'Kernowdev\\Clanbite\\Extensions\\Teams\\Admin' => __DIR__ . '/../..' . '/inc/extensions/teams/class-extension-teams-admin.php',
