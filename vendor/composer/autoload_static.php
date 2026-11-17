@@ -68,6 +68,7 @@ class ComposerStaticInita5eddced8235ff0ea1d9800bce2c788b
         'Kernowdev\\Clanbite\\Extensions\\Data_Store_WP' => __DIR__ . '/../..' . '/inc/extensions/class-extension-data-store-wp.php',
         'Kernowdev\\Clanbite\\Extensions\\Data_Stores\\WP_Post_Meta_Data_Store' => __DIR__ . '/../..' . '/inc/extensions/data-stores/class-wp-post-meta-data-store.php',
         'Kernowdev\\Clanbite\\Extensions\\Events' => __DIR__ . '/../..' . '/inc/extensions/events/class-extension-events.php',
+        'Kernowdev\\Clanbite\\Extensions\\Events_Admin' => __DIR__ . '/../..' . '/inc/extensions/events/class-extension-events-admin.php',
         'Kernowdev\\Clanbite\\Extensions\\Extension_Data_Store' => __DIR__ . '/../..' . '/inc/extensions/interface-extension-data-store.php',
         'Kernowdev\\Clanbite\\Extensions\\Loader' => __DIR__ . '/../..' . '/inc/extensions/class-extension-loader.php',
         'Kernowdev\\Clanbite\\Extensions\\Matches' => __DIR__ . '/../..' . '/inc/extensions/matches/class-extension-matches.php',

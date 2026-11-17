@@ -29,6 +29,7 @@ return array(
     'Kernowdev\\Clanbite\\Extensions\\Data_Store_WP' => $baseDir . '/inc/extensions/class-extension-data-store-wp.php',
     'Kernowdev\\Clanbite\\Extensions\\Data_Stores\\WP_Post_Meta_Data_Store' => $baseDir . '/inc/extensions/data-stores/class-wp-post-meta-data-store.php',
     'Kernowdev\\Clanbite\\Extensions\\Events' => $baseDir . '/inc/extensions/events/class-extension-events.php',
+    'Kernowdev\\Clanbite\\Extensions\\Events_Admin' => $baseDir . '/inc/extensions/events/class-extension-events-admin.php',
     'Kernowdev\\Clanbite\\Extensions\\Extension_Data_Store' => $baseDir . '/inc/extensions/interface-extension-data-store.php',
     'Kernowdev\\Clanbite\\Extensions\\Loader' => $baseDir . '/inc/extensions/class-extension-loader.php',
     'Kernowdev\\Clanbite\\Extensions\\Matches' => $baseDir . '/inc/extensions/matches/class-extension-matches.php',
