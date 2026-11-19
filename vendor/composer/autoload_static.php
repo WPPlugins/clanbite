@@ -55,6 +55,7 @@ class ComposerStaticInita5eddced8235ff0ea1d9800bce2c788b
         'Kernowdev\\Clanbite\\Block_Patterns' => __DIR__ . '/../..' . '/inc/class-block-patterns.php',
         'Kernowdev\\Clanbite\\Blocks\\Visibility_Container' => __DIR__ . '/../..' . '/inc/Blocks/Visibility_Container.php',
         'Kernowdev\\Clanbite\\Cross_Site_Match_Sync' => __DIR__ . '/../..' . '/inc/class-cross-site-match-sync.php',
+        'Kernowdev\\Clanbite\\Editor_Preview' => __DIR__ . '/../..' . '/inc/class-editor-preview.php',
         'Kernowdev\\Clanbite\\Events\\Event_Entity_Rest_Controller' => __DIR__ . '/../..' . '/inc/events/class-event-entity-rest-controller.php',
         'Kernowdev\\Clanbite\\Events\\Event_Member_Outreach' => __DIR__ . '/../..' . '/inc/events/class-event-member-outreach.php',
         'Kernowdev\\Clanbite\\Events\\Event_Permissions' => __DIR__ . '/../..' . '/inc/events/class-event-permissions.php',

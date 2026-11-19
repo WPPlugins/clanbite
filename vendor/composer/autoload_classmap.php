@@ -16,6 +16,7 @@ return array(
     'Kernowdev\\Clanbite\\Block_Patterns' => $baseDir . '/inc/class-block-patterns.php',
     'Kernowdev\\Clanbite\\Blocks\\Visibility_Container' => $baseDir . '/inc/Blocks/Visibility_Container.php',
     'Kernowdev\\Clanbite\\Cross_Site_Match_Sync' => $baseDir . '/inc/class-cross-site-match-sync.php',
+    'Kernowdev\\Clanbite\\Editor_Preview' => $baseDir . '/inc/class-editor-preview.php',
     'Kernowdev\\Clanbite\\Events\\Event_Entity_Rest_Controller' => $baseDir . '/inc/events/class-event-entity-rest-controller.php',
     'Kernowdev\\Clanbite\\Events\\Event_Member_Outreach' => $baseDir . '/inc/events/class-event-member-outreach.php',
     'Kernowdev\\Clanbite\\Events\\Event_Permissions' => $baseDir . '/inc/events/class-event-permissions.php',
