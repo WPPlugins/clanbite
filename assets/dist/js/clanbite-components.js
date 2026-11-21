@@ -1,0 +1,1 @@
+!function(n){"use strict";const t={},e=n.wp&&n.wp.hooks;function i(n){return t[String(n||"")]||null}n.clanbite=n.clanbite||{},n.clanbite.components={register:function(n,i,o=!1){const c=String(n||"");return!(!c||!i||t[c]&&!o||(t[c]=i,e&&e.doAction("clanbite.components.registered",c,i),0))},get:i,has:function(n){return null!==i(n)}}}(window);
