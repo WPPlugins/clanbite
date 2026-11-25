@@ -58,7 +58,8 @@
   "viewScriptModule": "file:./view.js",
   "style": [
     "file:./style-index.css",
-    "clanbite-buttons"
+    "clanbite-buttons",
+    "clanbite-skeleton"
   ],
   "render": "file:./render.php",
   "selectors": {

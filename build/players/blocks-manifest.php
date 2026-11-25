@@ -14,7 +14,7 @@ return array(
 		'title' => 'Player Avatar',
 		'category' => 'clanbite-players',
 		'icon' => 'smiley',
-		'description' => 'Example block scaffolded with Create Block tool.',
+		'description' => 'Displays the player\'s avatar on profiles and in player loops.',
 		'example' => array(
 			
 		),
@@ -276,7 +276,7 @@ return array(
 		'title' => 'Player Cover',
 		'category' => 'clanbite-players',
 		'icon' => 'smiley',
-		'description' => 'Example block scaffolded with Create Block tool.',
+		'description' => 'Displays the player\'s cover image.',
 		'example' => array(
 			
 		),

@@ -4,4 +4,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-return array('dependencies' => array('@wordpress/interactivity'), 'version' => 'bc4abb6638e823a729a9', 'type' => 'module');
+return array(
+	'dependencies' => array(
+		'@wordpress/interactivity'
+	),
+	'version' => '2b19cdc7328112d676b6',
+	'type' => 'module'
+);
