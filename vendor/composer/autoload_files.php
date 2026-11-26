@@ -15,6 +15,7 @@ return array(
     '4d4d9c4a827ebd16ff928d1692e26148' => $baseDir . '/inc/functions-wordban.php',
     '4523b71d8141a01a5db4d5a11e710e06' => $baseDir . '/inc/functions-block-templates.php',
     'cdcfe8d4645f7f7367c6951fe0de0de4' => $baseDir . '/inc/functions-request-input.php',
+    'db0268145b9ebb636325ea3ec5fb9c0a' => $baseDir . '/inc/url-slugs.php',
     'e7b3a59eaff8d7bae32fcb4e087a69db' => $baseDir . '/inc/functions-country-flags.php',
     '71d64bbaedce1ed83588d0b17ff36a92' => $baseDir . '/inc/functions-block-entity-link.php',
     'e0421fed7170e94081c110b8b248dca3' => $baseDir . '/inc/profile-subpages.php',

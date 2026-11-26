@@ -8,5 +8,5 @@ return array(
 	'dependencies' => array(
 		
 	),
-	'version' => '47fca20e2a4517ac251b'
+	'version' => '8be489e02e8fd33389a6'
 );

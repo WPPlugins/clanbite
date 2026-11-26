@@ -15,5 +15,5 @@ return array(
 		'wp-i18n',
 		'wp-server-side-render'
 	),
-	'version' => '7adc196edcf6f6c19340'
+	'version' => '92b0586aa8334aa1fbfb'
 );
